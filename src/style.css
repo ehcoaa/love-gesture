@@ -1,0 +1,158 @@
+:root {
+  font-family: "Avenir Next", "PingFang SC", "SF Pro Display", sans-serif;
+  color: rgba(255, 236, 244, 0.92);
+  background: #000000;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: #000000;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#app,
+.scene {
+  width: 100%;
+  height: 100vh;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+}
+
+body.preview-mode .camera-card {
+  display: none;
+}
+
+body.preview-mode .particle-stage {
+  filter: saturate(1.18) contrast(1.08);
+}
+
+.aurora,
+.particle-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.particle-stage {
+  filter: saturate(1.2) contrast(1.08);
+}
+
+.camera-card {
+  position: absolute;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 3;
+  width: min(390px, calc(100vw - 32px));
+}
+
+.camera-button {
+  position: absolute;
+  top: -58px;
+  right: 0;
+  z-index: 4;
+  border: 1px solid rgba(255, 171, 215, 0.34);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: #fff4fa;
+  background:
+    linear-gradient(135deg, rgba(255, 149, 204, 0.26), rgba(255, 208, 230, 0.18));
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  box-shadow: 0 14px 34px rgba(255, 85, 168, 0.18);
+}
+
+.camera-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 184, 223, 0.56);
+  box-shadow: 0 18px 36px rgba(255, 85, 168, 0.26);
+}
+
+.camera-button:disabled {
+  cursor: default;
+  opacity: 0.72;
+  transform: none;
+}
+
+.camera-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 4 / 3;
+  background:
+    linear-gradient(180deg, rgba(17, 8, 16, 0.82), rgba(8, 5, 11, 0.96));
+  border: 1px solid rgba(255, 185, 220, 0.14);
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.5);
+}
+
+#cameraFeed,
+#overlayCanvas,
+.camera-glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#cameraFeed {
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.84;
+}
+
+#overlayCanvas {
+  transform: scaleX(-1);
+}
+
+.camera-glow {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top, rgba(255, 171, 215, 0.2), transparent 42%),
+    linear-gradient(180deg, transparent 62%, rgba(255, 132, 210, 0.12));
+}
+
+@media (max-width: 960px) {
+  body {
+    overflow: auto;
+  }
+
+  .scene {
+    min-height: 100vh;
+    height: auto;
+    padding-bottom: 320px;
+  }
+
+  .camera-card {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
